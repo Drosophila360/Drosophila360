@@ -79,5 +79,10 @@
   <div align="center">
     <img height="180em" src="https://github-readme-stats.vercel.app/api?username=Drosophila360&show_icons=true&theme=tokyonight&include_all_commits=true&count_private=true"/>
     <img height="180em" src="https://github-readme-stats.vercel.app/api/top-langs/?username=Drosophila360&layout=compact&langs_count=7&theme=tokyonight"/>
+    <picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Drosophila360/Drosophila360/output/github-contribution-grid-snake-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Drosophila360/Drosophila360/output/github-contribution-grid-snake.svg" />
+  <img alt="GitHub contribution grid snake animation" src="https://raw.githubusercontent.com/Drosophila360/Drosophila360/output/github-contribution-grid-snake.svg" />
+</picture>
   </div>
 </details>
