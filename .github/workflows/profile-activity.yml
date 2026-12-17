@@ -1,0 +1,136 @@
+name: Generate Contribution Activity SVGs
+
+on:
+  schedule:
+    - cron: "0 0 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-activity:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Generate 30d, 90d, and 365d SVGs
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_USER: ${{ github.repository_owner }}
+        run: |
+          python3 - <<'EOF'
+          import datetime
+          import html
+          import json
+          import os
+          import urllib.request
+
+          token = os.environ["GH_TOKEN"]
+          user = os.environ["GH_USER"]
+
+          now = datetime.datetime.now(datetime.timezone.utc)
+          from_365 = (now - datetime.timedelta(days=365)).strftime("%Y-%m-%dT00:00:00Z")
+          to_now = now.strftime("%Y-%m-%dT23:59:59Z")
+
+          query = """
+          query($login: String!, $from: DateTime!, $to: DateTime!) {
+            user(login: $login) {
+              contributionsCollection(from: $from, to: $to) {
+                contributionCalendar {
+                  totalContributions
+                  weeks {
+                    contributionDays {
+                      date
+                      contributionCount
+                    }
+                  }
+                }
+              }
+            }
+          }
+          """
+
+          payload = json.dumps({
+              "query": query,
+              "variables": {"login": user, "from": from_365, "to": to_now}
+          }).encode("utf-8")
+
+          req = urllib.request.Request(
+              "https://api.github.com/graphql",
+              data=payload,
+              headers={
+                  "Authorization": f"Bearer {token}",
+                  "Content-Type": "application/json",
+                  "User-Agent": "github-activity-svg-generator"
+              }
+          )
+
+          with urllib.request.urlopen(req) as resp:
+              data = json.loads(resp.read().decode("utf-8"))
+
+          calendar = data["data"]["user"]["contributionsCollection"]["contributionCalendar"]
+          days = []
+          for week in calendar["weeks"]:
+              for day in week["contributionDays"]:
+                  days.append((day["date"], int(day["contributionCount"])))
+
+          days.sort(key=lambda x: x[0])
+
+          def render_svg(label: str, subset: list[tuple[str, int]], filename: str) -> None:
+              total = sum(c for _, c in subset)
+              max_c = max((c for _, c in subset), default=1) or 1
+              width = 820
+              height = 170
+              pad_x = 24
+              chart_w = width - pad_x * 2
+              chart_y = 52
+              chart_h = 86
+
+              n = len(subset)
+              step_x = chart_w / max(n - 1, 1)
+              points = []
+              for idx, (_, count) in enumerate(subset):
+                  x = pad_x + idx * step_x
+                  y = chart_y + chart_h - (count / max_c) * chart_h
+                  points.append(f"{x:.1f},{y:.1f}")
+
+              poly_points = " ".join(points)
+              first_x = pad_x
+              last_x = pad_x + (n - 1) * step_x if n > 0 else pad_x
+              area_points = f"{poly_points} {last_x:.1f},{chart_y + chart_h} {first_x:.1f},{chart_y + chart_h}"
+
+              title = html.escape(f"{user} — Contribution Activity ({label})")
+              subtitle = html.escape(f"{total} contributions in the last {label}")
+
+              svg = f"""<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}" role="img" aria-label="{title}">
+                <rect width="{width}" height="{height}" rx="12" fill="#0d1117" stroke="#30363d" />
+                <text x="{pad_x}" y="28" fill="#e6edf3" font-family="system-ui, -apple-system, sans-serif" font-size="15" font-weight="600">{title}</text>
+                <text x="{width - pad_x}" y="28" fill="#36bcf7" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="600" text-anchor="end">{subtitle}</text>
+                <line x1="{pad_x}" y1="{chart_y + chart_h}" x2="{width - pad_x}" y2="{chart_y + chart_h}" stroke="#30363d" stroke-width="1" />
+                <polygon points="{area_points}" fill="#36bcf7" fill-opacity="0.16" />
+                <polyline points="{poly_points}" fill="none" stroke="#36bcf7" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" />
+                <text x="{pad_x}" y="156" fill="#8b949e" font-family="system-ui, sans-serif" font-size="11">{html.escape(subset[0][0]) if subset else ""}</text>
+                <text x="{width - pad_x}" y="156" fill="#8b949e" font-family="system-ui, sans-serif" font-size="11" text-anchor="end">{html.escape(subset[-1][0]) if subset else ""}</text>
+              </svg>
+              """
+              with open(filename, "w", encoding="utf-8") as f:
+                  f.write(svg)
+
+          render_svg("30 days", days[-30:], "activity-30d.svg")
+          render_svg("90 days", days[-90:], "activity-90d.svg")
+          render_svg("365 days", days[-365:], "activity-365d.svg")
+          EOF
+
+      - name: Publish SVGs to output branch
+        run: |
+          mkdir -p publish
+          cp activity-30d.svg activity-90d.svg activity-365d.svg publish/
+          cd publish
+          git init -b output
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add .
+          git commit -m "Update contribution activity SVGs"
+          git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" output
