@@ -5,6 +5,10 @@ on:
     - cron: "0 0 * * *"
   workflow_dispatch:
 
+concurrency:
+  group: output-branch
+  cancel-in-progress: false
+
 permissions:
   contents: write
 
@@ -123,14 +127,16 @@ jobs:
           render_svg("365 days", days[-365:], "activity-365d.svg")
           EOF
 
-      - name: Publish SVGs to output branch
+      - name: Prepare SVGs for publishing
         run: |
           mkdir -p publish
           cp activity-30d.svg activity-90d.svg activity-365d.svg publish/
-          cd publish
-          git init -b output
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add .
-          git commit -m "Update contribution activity SVGs"
-          git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" output
+
+      - name: Publish SVGs to output branch
+        uses: crazy-max/ghaction-github-pages@v4
+        with:
+          target_branch: output
+          build_dir: publish
+          keep_history: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
