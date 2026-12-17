@@ -5,7 +5,7 @@
   </a>
 </div>
 
-<!-- 2. CONTACT & SOCIAL BADGES -->
+<!-- 2. BALANCED CONTACT & SOCIAL BADGES -->
 <p align="center">
   <a href="https://github.com/Drosophila360">
     <img src="https://img.shields.io/badge/GitHub-Drosophila360-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub" />
@@ -72,9 +72,20 @@
 ### 📊 Live GitHub Stats
 
 <div align="center">
-  <img height="175em" src="https://github-readme-stats.vercel.app/api?username=Drosophila360&show_icons=true&theme=tokyonight&hide_border=true&bg_color=00000000&include_all_commits=true&count_private=true" alt="GitHub Stats" />
-  <img height="175em" src="https://github-readme-stats.vercel.app/api/top-langs/?username=Drosophila360&layout=compact&langs_count=7&theme=tokyonight&hide_border=true&bg_color=00000000" alt="Top Languages" />
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://github-readme-stats.vercel.app/api?username=Drosophila360&show_icons=true&theme=tokyonight&hide_border=true" />
+    <source media="(prefers-color-scheme: light)" srcset="https://github-readme-stats.vercel.app/api?username=Drosophila360&show_icons=true&theme=default&hide_border=true" />
+    <img height="175em" alt="GitHub Stats" src="https://github-readme-stats.vercel.app/api?username=Drosophila360&show_icons=true&theme=default&hide_border=true" />
+  </picture>
+
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://github-readme-stats.vercel.app/api/top-langs/?username=Drosophila360&layout=compact&langs_count=7&theme=tokyonight&hide_border=true" />
+    <source media="(prefers-color-scheme: light)" srcset="https://github-readme-stats.vercel.app/api/top-langs/?username=Drosophila360&layout=compact&langs_count=7&theme=default&hide_border=true" />
+    <img height="175em" alt="Top Languages" src="https://github-readme-stats.vercel.app/api/top-langs/?username=Drosophila360&layout=compact&langs_count=7&theme=default&hide_border=true" />
+  </picture>
+
   <br /><br />
+
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Drosophila360/Drosophila360/output/github-contribution-grid-snake-dark.svg" />
     <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Drosophila360/Drosophila360/output/github-contribution-grid-snake.svg" />
