@@ -1,11 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="820" height="170" viewBox="0 0 820 170" role="img" aria-label="Drosophila360 — Contribution Activity (30 days)">
       <rect width="820" height="170" rx="12" fill="#0d1117" stroke="#30363d" />
       <text x="24" y="28" fill="#e6edf3" font-family="system-ui, -apple-system, sans-serif" font-size="15" font-weight="600">Drosophila360 — Contribution Activity (30 days)</text>
-      <text x="796" y="28" fill="#36bcf7" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="600" text-anchor="end">31 contributions in the last 30 days</text>
+      <text x="796" y="28" fill="#36bcf7" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="600" text-anchor="end">32 contributions in the last 30 days</text>
       <line x1="24" y1="138" x2="796" y2="138" stroke="#30363d" stroke-width="1" />
-      <polygon points="24.0,138.0 50.6,138.0 77.2,138.0 103.9,138.0 130.5,138.0 157.1,138.0 183.7,138.0 210.3,138.0 237.0,129.4 263.6,138.0 290.2,138.0 316.8,52.0 343.4,138.0 370.1,129.4 396.7,138.0 423.3,138.0 449.9,120.8 476.6,138.0 503.2,129.4 529.8,138.0 556.4,138.0 583.0,138.0 609.7,120.8 636.3,138.0 662.9,138.0 689.5,112.2 716.1,120.8 742.8,138.0 769.4,60.6 796.0,138.0 796.0,138 24.0,138" fill="#36bcf7" fill-opacity="0.16" />
-      <polyline points="24.0,138.0 50.6,138.0 77.2,138.0 103.9,138.0 130.5,138.0 157.1,138.0 183.7,138.0 210.3,138.0 237.0,129.4 263.6,138.0 290.2,138.0 316.8,52.0 343.4,138.0 370.1,129.4 396.7,138.0 423.3,138.0 449.9,120.8 476.6,138.0 503.2,129.4 529.8,138.0 556.4,138.0 583.0,138.0 609.7,120.8 636.3,138.0 662.9,138.0 689.5,112.2 716.1,120.8 742.8,138.0 769.4,60.6 796.0,138.0" fill="none" stroke="#36bcf7" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" />
-      <text x="24" y="156" fill="#8b949e" font-family="system-ui, sans-serif" font-size="11">2026-11-19</text>
-      <text x="796" y="156" fill="#8b949e" font-family="system-ui, sans-serif" font-size="11" text-anchor="end">2026-12-18</text>
+      <polygon points="24.0,138.0 50.6,138.0 77.2,138.0 103.9,138.0 130.5,138.0 157.1,138.0 183.7,138.0 210.3,129.4 237.0,138.0 263.6,138.0 290.2,52.0 316.8,138.0 343.4,129.4 370.1,138.0 396.7,138.0 423.3,120.8 449.9,138.0 476.6,129.4 503.2,138.0 529.8,138.0 556.4,138.0 583.0,120.8 609.7,138.0 636.3,138.0 662.9,112.2 689.5,120.8 716.1,138.0 742.8,60.6 769.4,129.4 796.0,138.0 796.0,138 24.0,138" fill="#36bcf7" fill-opacity="0.16" />
+      <polyline points="24.0,138.0 50.6,138.0 77.2,138.0 103.9,138.0 130.5,138.0 157.1,138.0 183.7,138.0 210.3,129.4 237.0,138.0 263.6,138.0 290.2,52.0 316.8,138.0 343.4,129.4 370.1,138.0 396.7,138.0 423.3,120.8 449.9,138.0 476.6,129.4 503.2,138.0 529.8,138.0 556.4,138.0 583.0,120.8 609.7,138.0 636.3,138.0 662.9,112.2 689.5,120.8 716.1,138.0 742.8,60.6 769.4,129.4 796.0,138.0" fill="none" stroke="#36bcf7" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" />
+      <text x="24" y="156" fill="#8b949e" font-family="system-ui, sans-serif" font-size="11">2026-11-20</text>
+      <text x="796" y="156" fill="#8b949e" font-family="system-ui, sans-serif" font-size="11" text-anchor="end">2026-12-19</text>
     </svg>
     
